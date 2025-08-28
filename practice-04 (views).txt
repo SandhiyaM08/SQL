@@ -1,0 +1,117 @@
+======================================================================
+Practice  - Views
+======================================================================
+
+User : HR
+
+1. Create a view called EMPLOYEES_VU based on the employee numbers, employee names, and department numbers from the EMPLOYEES table. Change the heading for the employee name to EMPLOYEE.
+
+create or replace VIEW EMPLOYEES_VU
+AS
+select employee_id,last_name as Employee,department_id
+from employees;
+
+
+2. Display the contents of the EMPLOYEES_VU view.
+
+select * from employees_vu;
+
+
+3.  Select the view name and text from the USER_VIEWS data dictionary view.
+
+select view_name,text 
+from user_views 
+where view_name = 'EMPLOYEES_VU';
+
+The EMPLOYEES_VU was created as part of your schema.
+Note:To see more contents of a LONG column, use the SQL*Plus command
+SET LONG n,where n is the value of the number of characters of the LONG column that you want to see.
+
+SQL> SET LONG 600
+
+
+4. Using your EMPLOYEES_VU view, enter a query to display all employee names and department numbers.
+
+select employee_id,employee from EMPLOYEES_VU;
+
+
+5. Create a view named DEPT50 that contains the employee numbers, employee last names, and department numbers for all employees in department 50. Label the view columns EMPNO, EMPLOYEE, and DEPTNO. Do not allow an employee to be reassigned to another department through the view.
+
+create or replace VIEW DEPT50 
+AS
+select employee_id as EMPNO,last_name EMPLOYEE,department_id DEPTNO
+from employees
+where department_id = 50 with check option;
+
+drop view DEPT50;
+
+6. Display the structure and contents of the DEPT50 view.
+
+select * from DEPT50;
+
+45 records.
+
+update 
+
+7. Attempt to reassign Matos to department 80.
+
+update DEPT50 set deptno = 80 where employee = 'Matos';
+
+
+error : update DEPT50 set deptno = 80 where employee = 'Matos';
+update DEPT50 set deptno = 80 where employee = 'Matos'
+       *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation
+
+8. Create a view called SALARY_VU based on the employee last names, department names, salaries, and salary grades for all employees. Use the EMPLOYEES, DEPARTMENTS, and JOB_GRADES tables. 
+Label the columns Employee, Department, Salary, and Grade, respectively.
+
+create or replace VIEW SALARY_VU 
+AS
+select e.last_name "Employee",d.department_name "Department",e.salary "Salary", jg.grade "Grade" 
+from employees e , departments d , job_grades jg
+where e.salary between jg.lowest_sal and jg.highest_sal and
+e.department_id = d.department_id(+)
+with read only;
+
+select * from salary_vu;
+
+107 records.
+
+
+9. Modify the existing view EMPLOYEES_VU, include the columns salary and jobid.
+
+create or replace VIEW EMPLOYEES_VU
+AS
+select employee_id,last_name as Employee,department_id,salary,job_id
+from employees;
+
+
+10. Perform DML operation,  Modify through EMPLOYEES_VU. Increase 10% of salary, to employee id 107. Comment your observations
+
+update Employees_vu set salary=salary+salary*0.10 where employee_id = 107;
+
+1 row updated.
+
+11. Using constraints, restrict the user, so that cannot perform the DML operation through view, EMPLOYEES_VU. Comment your observations
+
+create or replace VIEW EMPLOYEES_VU
+AS
+select employee_id,last_name as Employee,department_id,salary,job_id
+from employees
+WITH READ ONLY;
+
+===>update Employees_vu set salary=salary+salary*0.10 where employee_id = 107;
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view
+	
+12.	List the constraint names with constraint types for the views we have created.
+ Comment your observations.
+
+select table_name,constraint_name,constraint_type 
+from user_constraints 
+where table_name in ('EMPLOYEES_VU','DEPT50','SALARY_VU');
+
+
+===================================================================

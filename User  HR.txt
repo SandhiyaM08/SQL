@@ -1,0 +1,771 @@
+User : HR
+Practice 1 : Part 1
+Test your knowledge:
+
+1.     Initiate an SQL*Plus session using the user ID and password that are provided by the instructor.
+
+2.     The following SELECT statement executes successfully: True/False
+     SELECT last_name, job_id, salary AS Sal
+     FROM employees;
+True
+
+
+3.     The following SELECT statement executes successfully: True/False
+SELECT *
+FROM job_grades;
+True
+
+4.     There are four coding errors in the following statement. Can you identify them?
+SELECT employee_id, last_name
+sal x 12 ANNUAL SALARY
+FROM employees;
+comma after lastname, *,ANNUALSALARY,sal not in column its salary
+
+Practice 1 : Part 2
+You have been hired as a SQL programmer for Acme Corporation. Your first task is to create some reports based on data from the Human Resources tables.
+
+5.     Your first task is to determine the structure of the DEPARTMENTS table and its contents.
+
+desc departments;
+
+6.     You need to determine the structure of the EMPLOYEES table.     
+     The HR department wants a query to display the last name, job code, hire date, and employee number for each employee, with employee number appearing first. Provide an alias STARTDATE for the HIRE_DATE column.
+
+select employee_id,last_name,job_id,hire_date as startdate from employees;
+
+select last name,job_id,hire date as STARTDATE ,employee number from employee ;
+
+7.     The HR department needs a query to display all unique job codes from the EMPLOYEES table.
+select distinct job codes from employee;
+
+8.     The HR department wants more descriptive column headings for its report on employees. Modify the solution from Question No. 7 .
+Name the column headings Emp #, Employee, Job, and Hire Date, respectively. Then run your query again.
+select distinct job codes AS "Emp #,Employee,Job, Hire Date" from employee;
+
+9.     The HR department has requested a report of all employees and their job IDs. Display the last name concatenated with the job ID (separated by a comma and space) and name the column Employee and Title.
+
+select employee_id, job_ID, last_name ||' , ' ||job_ID as Employee from employees;
+
+10.     To familiarize yourself with the data in the EMPLOYEES table, create a query to display all the data from that table. Separate each column output by a comma. Name the column title THE_OUTPUT.
+
+select last_name||','||job_id||','||employee_id "the_output" from employees ;
+
+==========================================================
+Practice - Restricting and Sorting Data
+==========================================================
+
+USER : HR
+The HR department needs your assistance with creating some queries.
+1.     Due to budget issues, the HR department needs a report that displays the last name and salary of employees who earn more than $12,000.
+select last_name,salary from employees where salary>12000;
+
+select last name, salary from employee where salary>$12,000;
+
+2.     Create a report that displays the last name and department number for employee number 176.
+select last_name,department_id from employees where employee_id=176;
+
+select last name from employee where employee number 176;
+
+3.     The HR departments needs to find high-salary and low-salary employees. Modify Question 2 solution to display the last name and salary for any employee whose salary is not in the range of $5,000 to $12,000.
+select last_name,salary from employees where salary not between 5000 and 12000;
+
+
+4.     Create a report to display the last name, job ID, and start date for the employees with the last names of Matos and Taylor. Order the query in ascending order by start date.
+select last_name,job_id,hire_date from employees where last_name in('Matos','Taylor') order by 3 asc;
+select last_name,job_id,hire_date from employees where last_name IN('Matos','Taylor') ORDER BY hire_date asc;
+
+5.     Display the last name and department number of all employees in departments 20 or 50 in ascending alphabetical order by name.
+
+select lastname,department number from employees where departments=20 or departments=50;
+
+6.     Modify Question 3 solution, to display the last name and salary of employees who earn between $5,000 and $12,000 and are in department 20 or 50. Label the columns Employee and Monthly Salary, respectively.
+select last name as employee,salary as monthly salary  ,salary from employee where salary BETWEEN $5,000 and $12,000 AND department=20 or department=50;
+
+7.     The HR department needs a report that displays the last name and hire date for all employees who were hired in 1994.
+select last name,hire date from employees where to_char(hire date,'yyyy')=1994;
+
+8.     Create a report to display the last name and job title of all employees who do not have a manager.
+select last name,job_title from employees where job title!='Manager';
+
+9.     Create a report to display the last name, salary, and commission of all employees who earn commissions. Sort data in descending order of both salary and commissions.
+select last_name,salary,commission_pct from employees where commission_pct is not null ORDER BY salary ,commission_pct desc;
+
+10.     The HR department wants to run reports based on a manager. Create a query that generates the employee ID, last name, salary, and department number.
+Test the data with the following values:
+manager ID = 103, sorted by employee last name in descending order
+manager ID = 201, sorted by salary in Ascending Order
+manager ID = 124, sorted by employee ID in descending order
+select employee_ID, last_name, salary, department_id from employees where manager_id=&mgr_id order by &col1 &order; 
+
+select employee_id ,
+last_name,
+salary,department_id from employees where manager_ID=&mgrid ORDER BY &col1 &sor;
+
+
+11.     Display all employee last names in which the third letter of the name is a.
+select last_name from employees where like '__a%';
+select*from employee where last name LIKE '__a%';
+
+12.     Display the last name of all employees who have both an a and an e in their last name.
+select*from employee where last name LIKE '%ae';
+
+13.     Display the last name, job, and salary for all employees whose job is sales representative or stock clerk and whose salary is not equal to $2,500, $3,500, or $7,000.
+select last_name,j.job_title,salary 
+from employees e inner join jobs j
+using(job_id)
+where (j.job_title ='Sales Representative' or j.job_title='Stock Clerk') and e.salary not in(2500,3500,7000)
+order by 1; 
+
+
+14.     Display the last name, salary, and commission for all employees whose commission amount is 20%.
+select lastname,salary,commission from employee where commision=0.2 ;
+
+USER : SCOTT
+
+1.     Create a query which will display all employee data those who is earning more than 2000.
+select*from employee where earning>2000;
+
+2.     Create a query which display name, salary, date of join and job of all employees who works as CLERK.
+select last_name,hire_date,salary,job from employee where work job='clerk';
+
+3.     Display employee detail of people getting salary between 2000 and 4000.
+select*from employee where salary between 2000 and 4000;
+
+4.      Write a query which will display ename, job and hiredate of all employee who have been hired between April1 1, 1981 and March 31, 1982. Order the query in ascending order of hiredate.
+select ename,job,hiredate from employee where hire_date between April1 1, 1981 and March 31, 1982 order by hiredate asc;
+
+5.     Write a query which will display employee name, department number of all employees’ works in departments 10 and 30 in alphabetical order by name.
+select employee name,department_no from employee where departments in(10,30);
+
+6.     Select name and job of all employee those who have joined in 1982.
+select name,job from employee where to_char(join date,'yyyy')=1982;
+
+7.     Display name and job of all employees who do not have a manager.
+select name,job from employee where employee!=manager;
+
+8.     Display all employee name, salary and commission of all employees who earn commission. Display the data in descending order of salary and commission.
+select employee_name,salary,commission_pct from employee where commission!=Null order by salary desc,commission desc;
+
+9.     Display all employee name whose name starts with ‘S’.
+select * from employee where name LIKE 'S%';
+
+10.     Display name, job and salary of all employees whose job is Manager or Analyst and their salary is not equal to 1000, 3000 or 5000.
+select ename,job,sal from emp where job='MANAGER' or job='ANALYST' and (sal not in(1000,3000,5000));
+
+11.     Display name and salary of all employees who earns commission more than 75% of their salary.
+select name, salary from employees where commission=salary>0.75;
+
+12.     Display Employee number, Salary, Salary increase by 15% expressed as whole number. Label the column as NEW SALARY.
+select employee no,salary from employee where salary=round(salary+0.15) as new_salary;
+
+13.     Write a query which will display name in upper case, job first letter capitalized and all other letters lower case and length of the name for all employees whose name starts with ‘S’ or ‘J’.
+select  upper(ename),initcap(job),length(ename) from emp where ename like'S%' or 'J%';
+
+Practice – Additional Handson – Part 1
+====================================
+1. Display the name, job, and salary for all employees whose jobs are either Sales Manager or Stock Clerk and whose salaries are not equal to 2500, 9000.
+select name,name,salary from employee 
+where job in('Sales manager','Stock clerk') and salary not IN(2500,9000);
+
+2.Find the employees who have joined in February
+select* from employees where hiredate like ('%feb%');
+select * from employees where to_char(hiredate,'MON')='Feb';
+
+3. Find the employees who have joined in 2007 and last name does not have ‘S’
+select* from emp
+where ename LIKE '%07' and ename not in('S');
+
+4.List employee names, who have joined AFTER 30th June-2005 and BEFORE December-2007.
+select ename from emp
+ where to_char(hiredate,'DD-MON-YYYY') between('30-JUN-05') and ('31-DEC-07');
+
+5. Find employees who have not joined in december or February
+select* from emp 
+where to_char(HIREDATE,'MON') not in('DEC','FEB');
+
+6. Find employees who have ‘A’ as starting character and ‘N’ as end character.
+select * from emp 
+where ename like 'A%N;
+
+7. Find employees who have ‘S’ in their name and job is other than Stock Clerk
+select *from emp 
+where ename LIKE('%S%') and job not in 'St_clerk';
+
+8. List the employee names, who are not eligible for commission
+select ename from emp 
+where comm is null;
+
+9. List the name of the employee and designation (job)of the employee, who does not report to anybody.
+select ename,job from emp 
+where job!='Manager';
+
+10. List the employees who are eligible for commission:
+select* from emp 
+where comm IS NOT Null;
+
+11. List the details of employees, whose salary is greater than 9000 and not eligible to earn commission.
+select * from emp 
+where sal>9000 and comm Is null;
+
+12. List the employee name, salary - in ascending order of salary
+select ename, sal from emp 
+order by sal asc;
+
+13. List the employee name and hiredate - in descending order of hiredate
+select ename , hiredate from emp 
+order by hiredate desc;
+ 
+14. List the employee name, salary, Job and Department no - descending order of Department No and salary
+select ename,sal,job,deptno from emp 
+order by deptno desc,sal desc;
+
+15. List the employee details in ascending order of salary: (using column nos.,)
+select * from emp 
+order by sal asc;
+
+16. List the employee name, salary, PF, HRA, DA and gross; order the result in ascending order of gross.
+select ename,sal,pf,hra,da,gross(gross,'HRA',sal*0.5,
+'DA',sal*0.3,
+'pf',sal*0.2) order by gross;
+
+HRA is 50% of salary and DA is 30 % of salary. Pf 12% of sal.
+Note : TOTALSAL=SAL+HRA+DA-PF
+
+17. List the last name of employees whose names have exactly 6 characters:
+select ename from emp 
+where ename like '______';
+
+18. List the employee names having “e" as the second character: (Write minimum 2 queries)
+select ename from emp 
+where ename like '_e%';
+select ename from emp 
+where substr(ename,2,1)='e';
+
+19. Find all the first_name where the 3rd character is a VOWEL.
+
+select ename from emp 
+where substr(ename,3,1) in ('a','e','i','o','u');
+
+
+
+====================================
+Practice – Single Row Functions
+====================================
+User : HR
+1.     Write a query to display the current date. Label the column Date.
+select sysdate as out from dual;
+select to_char(date,'DD-MM-YY');
+
+
+2.     The HR department needs a report to display the employee number, last name, salary, and salary increased by 15.5% (expressed as a whole number) for each employee. Label the column New Salary. Place your SQL statement in a text file named lab_03_02.sql.
+select eno,ename,sal, turnc(15.5*100) as new salary from emp;
+
+3.     Run your query in the file lab_03_02.sql.
+
+4.     Modify your query lab_03_02.sql to add a column that subtracts the old salary from
+     the new salary. Label the column as INCREASE.
+select eno,ename,sal, turnc(15.5*100) as new salary-sal as increase from emp;
+
+5.     Write a query that displays the last name (with the first letter uppercase and all other letters lowercase) and the length of the last name for all employees whose name starts with the letters J, A, or M. Give each column an appropriate label. Sort the results by the employees’ last names.
+select lastname(initcap(lastname) as name),(length(lastname like 'j%','a%','M')) order by lastname;
+
+6.     The HR department wants to find the length of employment for each employee. For each employee, display the last name and calculate the number of months between today and the date on which the employee was hired. Label the column MONTHS_WORKED. Order your results by the number of months employed. Round the number of months up to the closest whole number.
+select ename,round(months_between(sysdate,hiredate)) as months_worked from emp 
+order by months_worked;
+
+
+select ename,round(months_between(sysdate,'hiredate')) as month_worked 
+order by month_worked 
+from emp;
+
+7.     Create a report that produces the following for each employee:
+     <employee last name> earns <salary> monthly but wants <3 times salary>. Label the column Dream Salaries.
+
+
+select last_name||' earns '||salary||'monthly but wants'||salary*3 as "Dream Salaries" from employees;
+
+8.     Create a query to display the last name and salary for all employees. Format the salary to be 15 characters long, left-padded with the $ symbol. Label the column SALARY.
+select last_name,lpad(salary,15,'$') as salary from employees;
+select lastname,lpad(salary,15,'$') as salary from emp;
+
+
+9.     Display each employee’s last name, hire date, and salary review date, which is the first Monday after six months of service. Label the column REVIEW. Format the dates to appear in the format similar to “Monday, the Thirty-First of July, 2000.”
+select last_name,hire_date,to_char(hire_date,'Day,"the" ddsp "of"Month", "YYYY')  as review from employees;
+select last_name,hire_date,to_char(hire_date,'fmDay,"the"DDsp"of"Month,YYYY') as review from employees;
+
+10.     Display the last name, hire date, and day of the week on which the employee started. Label the column DAY. Order the results by the day of the week, starting with Monday.
+
+select last_name ,to_char(hire_date,'Day') as day from employees order by to_char(hire_date-1,'D')  ;
+
+
+11. The government has ordered a special employment demographics study.
+Generate a list of all employees who are under 5 years of experience. Include last name (the first ten characters only), department number, hire date and computed age in years. Sort so that the youngest employees are listed first.
+
+select sub_str(last_name,10),department_id,hire_date,round(months_between(sysdate,hire_date))/12 as experience where round(months_between(sysdate,hire_date))/12>5;
+
+select department_id, hire_date, round(months_between (sysdate,hire_date)/12 ) as experience,substr(last_name,10) from employees
+where round(months_between (sysdate,hire_date)/12 )>5  
+order by 3;
+
+12.     Create a query that displays the employees’ last names and commission amounts. If an employee does not earn commission, show “No Commission.” Label the column COMM.
+
+select last_name,nvl(to_char(commision_pct),'No Commision') as comm from employees;
+ 
+13.     Create a query that displays the first eight characters of the employees’ last names and indicates the amounts of their salaries with asterisks. Each asterisk signifies a thousand dollars. Sort the data in descending order of salary. Label the column EMPLOYEES_AND_THEIR_SALARIES.
+select substr(last_name,1,8) || rpad('*',(salary/1000),'*')
+as EMPLOYEES_AND_THEIR_SALARIES from employees 
+order by salary desc;
+
+14. Using the DECODE function, write a query that displays the grade of all employees based on the value of the column JOB_ID, using the following data:
+     Job                    Grade     
+     AD_PRES               A     
+     ST_MAN                    B     
+     IT_PROG               C     
+     SA_REP                    D     
+     ST_CLERK               E     
+None of the above          0 
+
+  
+select job_id, decode(job_id,'AD_PRESS','A',
+'ST_MAN','B',
+'IT_PROG','C',
+'SA_REP','D',
+'ST_CLERK','E',
+'NONE OF THE ABOVE','0',0) as grade from employees order by grade;
+
+15.     Rewrite the statement in the preceding exercise using the CASE syntax.
+
+select job_id, case when job_id='AD_PRESS' THEN 'A'
+WHEN job_id='ST_MAN' THEN 'B'
+WHEN job_id='IT_PROG' THEN 'C'
+WHEN job_id='SA_REP' THEN 'D'
+WHEN job_id='ST_CLERK' THEN 'E'
+WHEN job_id='NONE OF THE ABOVE' THEN '0'
+ELSE '0' end as grade from employees order by job_id;
+
+16.     Write a query to display employee name, salary , PT ( Professional Tax ) of each employee. PT is calculated as 2.5 % of Salary in rounded values.
+
+select last_name,salary,round(salary*2.5/100) as pt from employees;
+
+17. Rewrite previous query to display top 10 PT (Professional Tax ) payers.
+select last_name,salary,round(salary*2.5/100)from employees fetch first 10 rows only ;
+
+18. Display employee name and hired date where hired date must be displayed in the format similar to “12th Jan 2001”.
+
+select first_name,to_char(hire_date,'fmDDth Mon YYYY') from employees;
+
+19. Create a query which will display employee name, salary of all employee. Format the salary to be 15 character long and left padded with ‘$’.
+Example
+$$$$$$$$$$$2800
+$$$$$$$$$$18000
+select first_name,lpad(salary,15,'$') from employees;
+
+
+20. Write a query to find the pay date for the month. Pay date is the last Friday of the month. Display the date in the format “Twenty Seventh of August, 2021”. Label the heading as PAY DATE.
+
+
+select to_char(hire_date,'fmDay "of" month,yyyy')from employees;
+
+select to_char(next_day(last_day(sysdate)-7,'friday'),('fmDDspth "of" Month YYYY')) as paydate from dual;
+
+
+
+Practice  - Group Function
+=============================================
+User : HR
+
+Determine the validity of the following three statements. 
+
+1.	Group functions work across many rows to produce one result per group.
+	True/False 
+false
+
+2.	Group functions include nulls in calculations.
+	True/False
+true
+
+
+3.	The WHERE clause restricts rows prior to inclusion in a group calculation.
+	True/False
+true
+
+
+The HR department needs the following reports:
+4.	Find the highest, lowest, sum, and average salary of all employees. Label the columns Maximum, Minimum, Sum, and Average, respectively. Round your results to the nearest whole number. Place your SQL statement in a text file named lab_04_04.sql.
+select max(salary) as maximum,min(salary) as minimum,sum(salary) as sum, round(avg( salary)) as average from employees;
+
+5.	Modify the query in lab_04_04.sql to display the minimum, maximum, sum, and average salary for each job type. Resave lab_04_04.sql as lab_04_05.sql. Run the statement in lab_04_05.sql.
+select job_id,max(salary) as maximum,min(salary) as minimum, sum(salary) as sum, round(avg( salary)) as average from employees group by job_id order by 1;
+
+
+6.	Write a query to display the number of people with the same job.
+	Generalize the query so that the user in the HR department is prompted for a job title. Save the script to a file named lab_04_06.sql.
+select emp_id,count(emp_id) from employees group by emp_id ;
+
+7.	Determine the number of managers without listing them. Label the column Number of Managers. Hint: Use the MANAGER_ID column to determine the number of managers.
+select count(manager_id) as noofmanager from employees;	  
+
+8.	Find the difference between the highest and lowest salaries. Label the column DIFFERENCE.
+select max(salary)-min(salary) as difference from employees;
+
+9.	Create a report to display the manager number and the salary of the lowest-paid employee for that manager. Exclude anyone whose manager is not known. Exclude any groups where the minimum salary is $6,000 or less. Sort the output in descending order of salary. 
+
+select manager_id,min(salary) from employees
+where manager_id is not null 
+group by manager_id,salary
+having min(salary)>6000
+order by salary;
+ 
+
+select manager_id,min(salary) from employees
+where manager_id is null 
+group by manager_id,salary
+having min(salary)<=6000
+order by salary;
+
+10.	Create a query to display the total number of employees and, of that total, the number of 
+employees hired in 2000, 2001, 2002, and 2005. 
+Create appropriate column headings.
+Sample output
+
+2000	2001	2002	2005	Total
+10		5		7		3		25
+
+select
+COUNT(case WHEN to_char(hire_date,'YYYY')=1996 THEN 1 END) as "1996",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1997 THEN 1 END) as "1997",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1998 THEN 1 END) as "1998",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1999 THEN 1 END) as "1999",
+count(*) as Total
+from employees
+WHERE to_char(hire_date,'YYYY') IN (1996,1997,1998,1999)
+order by 4;
+
+
+
+11.	Create a matrix query to display the job, the salary for that job based on department number, and the total salary for that job, for departments 20, 50, 80, and 90, giving each column an appropriate heading.
+	Deptno	job		totalsalary
+	20		A		1000
+	20		B		1500
+	...
+	50	..
+	80
+	90 ..
+	..
+select job_id ,sum(salary) from employees where department_id in(20,50,80,90) group by job_id;
+
+
+12. How many employees have a name that ends with an “n”? Create two possible solutions.
+select count(first_name) from employees where first_name like '%n' ;
+
+select first_name from employees where upper(first_name) like '%N' ;
+select first_name from employees where substr(first_name,-1)='N';
+
+
+
+13. Write a query to display number of people in each Department. Also display department name.
+select department_id,count(department_id) from employees group by department_id;
+
+14. Create a query, which will give the following Format as output ignores the lines.
+Below is a sample report
+
+Deptno	2000	2001	2002	2003	Total
+10		0		2		1		0		3
+20		1		2		1		1		5
+30		0		6		0		6		6
+
+
+
+select department_id,
+COUNT(case WHEN to_char(hire_date,'YYYY')=1996 THEN 1 END) as "1996",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1997 THEN 1 END) as "1997",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1998 THEN 1 END) as "1998",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1999 THEN 1 END) as "1999",
+count(*) as Total
+from employees
+WHERE to_char(hire_date,'YYYY') IN (1996,1997,1998,1999) and department_id in(10,20,30) 
+group by department_id;
+
+select department_id,
+COUNT(case WHEN to_char(hire_date,'YYYY')=1996 THEN 1 END) as "1996",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1997 THEN 1 END) as "1997",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1998 THEN 1 END) as "1998",
+COUNT(case WHEN to_char(hire_date,'YYYY')=1999 THEN 1 END) as "1999",
+count(*) as Total
+from employees
+WHERE to_char(hire_date,'YYYY') IN (1996,1997,1998,1999) and department_id is not null
+group by department_id
+order by 1;
+
+
+15. Display Average commission of the table. Don’t consider null values while finding the average commission.
+ 
+select  avg(commission_pct) from employees;
+
+
+
+===========================================================
+Additional Handson : CASE & GROUP BY
+===========================================================
+
+01. Write a query to categorize the Employees by Experience Level
+Scenario : 
+less than 2 years - Junior
+2 to 5 years - Mid-level
+above 5 years - Senior
+select 
+case when round(months_between(sysdate,hire_date))<2 then 'Junior'
+when round(months_between(sysdate,hire_date))>2 and round(months_between(sysdate,hire_date))<5 then 'Mid - level'
+when round(months_between(sysdate,hire_date))>5 then 'Senior' 
+else '0' end as experience_level from employees;
+
+
+***************************************************
+
+02. Write a query to determine "Salary Band" and "Bonus Eligibility"
+
+Scenario : 
+
+Salary Band :-
+Low : those who earns salary less than 10000
+Medium : 10000 and 20000
+High : more than 20000
+
+Bonus Eligible :-
+those who earns salary less than 10000, and belongs to department 30 and 60.
+
+
+select employee_id,first_name,salary,department_id,
+case when salary<10000 then 'low' 
+when salary =10000 and salary =20000 then 'medium'
+else 'high' end as "salary band" 
+from employees;
+select employee_id,first_name,salary,department_id,
+case when (salary<10000 and department_id in(30,60)) then 'Eligible' 
+else ' not eligible' end as "Bonus eligible" 
+from employees;
+
+***************************************************
+
+03.
+HR wants to know salary ranges(minimum and maximum) in each department.
+select department_id,min(salary),max(salary) from employees group by department_id order by 1;
+
+/*
+DEPARTMENT_ID MAX_SALARY MIN_SALARY
+------------- ---------- ----------
+           10       4400       4400
+           20      13000       6000
+           30      11000       2500
+           40       6500       6500
+           50       8200       2100
+           60       9000       4200
+           70      10000      10000
+           80      14000       6100
+           90      24000      17000
+          100      12008       6900
+          110      12008       8300
+                    7000       7000
+
+12 rows selected.
+
+SQL>
+*/
+
+***************************************************
+
+04. Salary Budget Report
+
+Business Use: 
+HR finance needs to know total and average salary allocated per department.
+
+/* Output :
+
+DEPARTMENT_ID TOTAL_SALARY_BUDGET AVERAGE_SALARY
+------------- ------------------- --------------
+           10                4400           4400
+           20               19000           9500
+           30               24900           4150
+           40                6500           6500
+           50              156400        3475.56
+           60               28800           5760
+           70               10000          10000
+           80              304500        8955.88
+           90               58000       19333.33
+          100               51608        8601.33
+          110               20308          10154
+                             7000           7000
+
+12 rows selected.
+*/
+select department_id,sum(salary),avg(salary) from employees group by department_id order by 1;
+***************************************************
+
+05. Salary Distribution Bands
+
+Business Use: Understand how salaries are distributed across levels.
+Band 1 - less than $10k
+Band 2 - $10k - $20k
+Band 3 - others
+
+
+/* Output:
+
+SALARY_BAND          EMPLOYEE_COUNT
+-------------------- --------------
+Band 1                           88
+Band 2                           18
+Band 3                            1
+*/
+
+
+select case
+when salary < 10000 then 'Band 1'
+when salary between 10000 and 20000 then 'Band 2'
+else 'Band 3' end as "Salary Band" ,
+count(*) as Employee_count
+from employees
+group by case
+when salary < 10000 then 'Band 1'
+when salary between 10000 and 20000 then 'Band 2'
+else 'Band 3' end order by total desc;
+***************************************************
+
+06. Write a query to display the total number of employees in each department
+along with Number of High Earners within the department.
+(Note : High Earners - those who earn more than $10,000)
+
+
+/*  Output:
+
+DEPARTMENT_ID TOTAL_EMPLOYEES HIGH_EARNERS
+------------- --------------- ------------
+           10               1            0
+           20               2            1
+           30               6            1
+           40               1            0
+           50              45            0
+           60               5            0
+           70               1            0
+           80              34            8
+           90               3            3
+          100               6            1
+          110               2            1
+                            1            0
+
+12 rows selected.
+*/
+select department_id, count(employee_id) as "total_employees",
+sum(case when salary > 10000 then 1
+else 0 end) as high_earners
+from employees 
+group by department_id order by 1;
+
+
+
+***************************************************
+
+07. Write a query to display department wise, total number of High/Low salary Employees. Note : Low salary are less than or equal to $10,000, oherwise High salary. 
+
+/*
+DEPARTMENT_ID HIGH_SALARY_COUNT LOW_SALARY_COUNT
+------------- ----------------- ----------------
+           10                 0                1
+           20                 1                1
+           30                 1                5 
+           40                 0                1
+           50                 0               45
+           60                 0                5
+           70                 0                1
+           80                 8               26
+           90                 3                0
+          100                 1                5
+          110                 1                1
+                              0                1
+
+12 rows selected.
+
+*/
+
+select department_id,sum(case when salary>10000 then 1 else 0 end)as high_salary_count,
+sum(case when salary<=10000 then 1 else 0 end )as low_salary_count 
+from employees 
+group by department_id 
+order by 1;
+
+***************************************************
+
+08. Write a query to display year wise, and department wise, Number of Hires.
+
+/*
+Year DEPARTMENT_ID      HIRES
+---- ------------- ----------      
+2001            90          1
+2002            30          1
+2002            40          1
+2002            70          1
+2002           100          2
+2002           110          2
+2003            10          1
+2003            30          1
+2003            50          3
+2003            90          1
+2004            20          1
+2004            50          4
+2004            80          5
+2005            20          1
+2005            30          2
+2005            50         12
+2005            60          1
+2005            80         10
+2005            90          1
+2005           100          2
+2006            30          1
+2006            50         13
+2006            60          2
+2006            80          7
+2006           100          1
+2007            30          1
+2007            50          9
+2007            60          2
+2007            80          5
+2007           100          1
+2007                        1
+2008            50          4
+2008            80          7
+
+33 rows selected.
+
+*/
+select to_char(hire_date,'YYYY') AS "YEAR", DEPARTMENT_ID, count(*) as "hires" from employees 
+group by to_char(hire_date,'YYYY'),department_id
+order by "YEAR",department_id;
+
+***************************************************
+
+
+select department_id,department_name ,count(employee_id)
+from employees e inner join departments d
+using(department_id)
+group by department_id,department_name
+order by 1;
+
+select manager_id,m.name,count(e.employee_id)
+from employees e inner join employees m
+on(e.manager_id=m.employee_id)
+where to_char(e.hire_date,'YY')=to_char(m.hire_date,'YY')
+order by 1;
+
+select job_title,max(salary) as max_salary
+from employees e inner join jobs j
+using(job_id)
+group by job_title
+order by 1;
+
+
+
+select manager_id,m.last_name,count(m.manager_id)
+from employees e inner join employees m
+on(e.manager_id=m.manager_id)
+group by e.last_name
+order by 1;

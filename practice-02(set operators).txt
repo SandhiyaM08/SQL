@@ -1,0 +1,998 @@
+======================================
+======================================
+
+
+
+
+REGIONS 
+      |
+     V
+COUNTRIES   
+     |
+    V
+LOCATIONS
+     |
+    V
+DEPARTMENTS     ---> JOB_HISTORY
+     |			|
+    V			V
+EMPLOYEES       ---->    JOBS
+  |	 ^
+  |___|
+
+
+
+Practice  - SET Operators
+
+User : HR
+
+
+======================================================================
+
+1. List the department IDs for departments that do not contain the job ID ST_CLERK, using SET operators.
+
+select department_id from departments
+MINUS
+select department_id from employees 
+where job_id = 'ST_CLERK';
+
+/*
+ DEPARTMENT_ID
+-------------
+           10
+           20
+           30
+           40
+           60
+           70
+           80
+           90
+          100
+          110
+          120
+          130
+          140
+          150
+          160
+          170
+          180
+          190
+          200
+          210
+          220
+          230
+          240
+          250
+          260
+          270
+
+26 rows selected.
+
+SQL>
+
+*/
+
+------
+2. Display the country ID and the name of the countries that have no departments located in them, using SET operators.
+
+select country_id,country_name from countries
+MINUS
+select country_id,c.country_name 
+from departments d join locations l
+using (location_id)
+join countries c 
+using (country_id)
+group by country_id,c.country_name;
+
+
+soln 2:
+ select country_id,country_name from countries
+ MINUS
+ select DISTINCT country_id,c.country_name
+ from departments d join locations l
+ using (location_id)
+ join countries c
+ using (country_id);
+
+soln3:
+select country_id,country_name from countries where country_id in(select country_id from countries minus select country_id from locations);
+
+
+/*
+COUNTRY_ID                     COUNTRY_NAME
+------------------------------ ----------------------------------------
+AR                             Argentina
+BE                             Belgium
+DK                             Denmark
+EG                             Egypt
+FR                             France
+IL                             Israel
+KW                             Kuwait
+ML                             Malaysia
+NG                             Nigeria
+ZM                             Zambia
+ZW                             Zimbabwe
+
+1 rows selected.
+
+SQL>
+*/
+
+
+3. Produce a list of jobs for departments 10, 50, and 20, in that order. Display job ID and department ID, using SET operators.
+Note : Print in the order of departments 10, 50, and 20.
+
+select job_id,department_id  from employees 
+intersect
+select job_id,department_id  from employees 
+where department_id in (10,50,20) order by 2 ;
+
+
+select job_id ,department_id from employees 
+where department_id=10
+UNION
+select job_id ,department_id from employees 
+where department_id=20
+UNION
+select job_id ,department_id from employees 
+where department_id=50
+order by 3;
+
+
+select job_id ,department_id,1 asdum from employees 
+where department_id=10
+UNION
+select job_id ,department_id,3 from employees 
+where department_id=20
+UNION
+select job_id ,department_id,2 from employees 
+where department_id=50
+order by 3;
+ 
+
+
+ 
+/*
+ JOB_ID     DEPARTMENT_ID
+---------- -------------
+AD_ASST               10
+SH_CLERK              50
+ST_CLERK              50
+ST_MAN                50
+MK_MAN                20
+MK_REP                20
+
+6 rows selected.
+*/
+
+
+
+
+
+4. List the employee IDs and job IDs of those employees, who are currently in the job title that they have held once before during their tenure with the company.
+
+select employee_id,job_id from employees
+intersect
+select employee_id,job_id from job_history;
+
+select 
+/*
+EMPLOYEE_ID JOB_ID
+----------- ----------
+        176 SA_REP
+        200 AD_ASST
+*/
+
+
+
+5. Write a compond query that lists the following :
+• Last names and department ID of all the employees from the EMPLOYEES table, irrespective of whether they belong to any department
+• Department ID and department name of all the departments from the DEPARTMENTS table, irrespective of whether they have employees working in them.
+
+select last_name ,department_id,null as "DEPARTMENT_NAME" 
+from employees 
+union
+select null,department_id,department_name from departments
+order by last_name;
+
+/*
+LAST_NAME       DEPARTMENT_ID DEPARTMENT_NAME
+--------------- ------------- --------------------
+Abel                       80
+Ande                       80
+Atkinson                   50
+Austin                     60
+Baer                       70
+Baida                      30
+Banda                      80
+Bates                      80
+Bell                       50
+Bernstein                  80
+Bissot                     50
+Bloom                      80
+Bull                       50
+Cabrio                     50
+Cambrault                  80
+Chen                      100
+Chung                      50
+Colmenares                 30
+Davies                     50
+De Haan                    90
+Dellinger                  50
+Dilly                      50
+Doran                      80
+Ernst                      60
+Errazuriz                  80
+Everett                    50
+Faviet                    100
+Fay                        20
+Feeney                     50
+Fleaur                     50
+Fox                        80
+Fripp                      50
+Gates                      50
+Gee                        50
+Geoni                      50
+Gietz                     110
+Grant                      50
+Grant
+Greenberg                 100
+Greene                     80
+Hall                       80
+Hartstein                  20
+Higgins                   110
+Himuro                     30
+Hunold                     60
+Hutton                     80
+Johnson                    80
+Jones                      50
+Kaufling                   50
+Khoo                       30
+King                       80
+King                       90
+Kochhar                    90
+Kumar                      80
+Ladwig                     50
+Landry                     50
+Lee                        80
+Livingston                 80
+Lorentz                    60
+Mallin                     50
+Markle                     50
+Marlow                     50
+Marvins                    80
+Matos                      50
+Mavris                     40
+McCain                     50
+McEwen                     80
+Mikkilineni                50
+Mourgos                    50
+Nayer                      50
+OConnell                   50
+Olsen                      80
+Olson                      50
+Ozer                       80
+Partners                   80
+Pataballa                  60
+Patel                      50
+Perkins                    50
+Philtanker                 50
+Popp                      100
+Rajs                       50
+Raphaely                   30
+Rogers                     50
+Russell                    80
+Sarchand                   50
+Sciarra                   100
+Seo                        50
+Sewall                     80
+Smith                      80
+Stiles                     50
+Sullivan                   50
+Sully                      80
+Taylor                     50
+Taylor                     80
+Tobias                     30
+Tucker                     80
+Tuvault                    80
+Urman                     100
+Vargas                     50
+Vishney                    80
+Vollman                    50
+Walsh                      50
+Weiss                      50
+Whalen                     10
+Zlotkey                    80
+                           10 Administration
+                           20 Marketing
+                           30 Purchasing
+                           40 Human Resources
+                           50 Shipping
+                           60 IT
+                           70 Public Relations
+                           80 Sales
+                           90 Executive
+                          100 Finance
+                          110 Accounting
+                          120 Treasury
+                          130 Corporate Tax
+                          140 Control And Credit
+                          150 Shareholder Services
+                          160 Benefits
+                          170 Manufacturing
+                          180 Construction
+                          190 Contracting
+                          200 Operations
+                          210 IT Support
+                          220 NOC
+                          230 IT Helpdesk
+                          240 Government Sales
+                          250 Retail Sales
+                          260 Recruiting
+                          270 Payroll
+
+132 rows selected.
+
+*/
+
+
+
+
+
+========================================
+========================================
+Practice  - Advanced SUBQUERY
+
+User : HR
+
+========================================
+========================================
+
+1. Write a query to display the last name, department number, 
+and salary of any employee whose department number 
+and salary both match the department number and salary of any employee who earns a commission.
+
+
+select last_name,department_id,salary from employees
+where department_id in (
+select department_id from employees where commission_pct is not null)
+and salary in (select salary from employees where commission_pct is not null);
+
+advanced:
+
+select last_name,department_id,salary from employees
+where (department_id,salary) in (
+select department_id,salary from employees where commission_pct is not null);
+
+
+
+/*
+LAST_NAME       DEPARTMENT_ID     SALARY
+--------------- ------------- ----------
+Russell                    80      14000
+Partners                   80      13500
+Errazuriz                  80      12000
+Cambrault                  80      11000
+Abel                       80      11000
+Zlotkey                    80      10500
+Vishney                    80      10500
+Tucker                     80      10000
+King                       80      10000
+Bloom                      80      10000
+Bernstein                  80       9500
+Sully                      80       9500
+Greene                     80       9500
+Hall                       80       9000
+McEwen                     80       9000
+Olsen                      80       8000
+Smith                      80       8000
+Cambrault                  80       7500
+Doran                      80       7500
+Tuvault                    80       7000
+Sewall                     80       7000
+Marvins                    80       7200
+Lee                        80       6800
+Ande                       80       6400
+Banda                      80       6200
+Johnson                    80       6200
+Ozer                       80      11500
+Fox                        80       9600
+Smith                      80       7400
+Bates                      80       7300
+Kumar                      80       6100
+Hutton                     80       8800
+Taylor                     80       8600
+Livingston                 80       8400
+
+34 rows selected.
+
+SQL>
+*/
+
+
+
+2. Display the last name, department name, and salary of any employee whose salary and commission match the salary and commission of any employee located in location ID 1700.
+Sort by employee name 
+
+select e.last_name,d.department_name,e.salary 
+from employees e join departments d
+using(department_id)
+where (e.salary,nvl(e.commission_pct,0)) in (
+select salary,nvl(commission_pct,0) from employees where department_id in  (
+select department_id from departments where location_id=1700
+))
+order by 1;
+
+
+/*
+LAST_NAME       DEPARTMENT_NAME          SALARY
+--------------- -------------------- ----------
+Atkinson        Shipping                   2800
+Baida           Purchasing                 2900
+Chen            Finance                    8200
+Colmenares      Purchasing                 2500
+Davies          Shipping                   3100
+De Haan         Executive                 17000
+Faviet          Finance                    9000
+Fleaur          Shipping                   3100
+Fripp           Shipping                   8200
+Gates           Shipping                   2900
+Geoni           Shipping                   2800
+Gietz           Accounting                 8300
+Grant           Shipping                   2600
+Greenberg       Finance                   12008
+Higgins         Accounting                12008
+Himuro          Purchasing                 2600
+Hunold          IT                         9000
+Jones           Shipping                   2800
+Khoo            Purchasing                 3100
+King            Executive                 24000
+Kochhar         Executive                 17000
+Marlow          Shipping                   2500
+Matos           Shipping                   2600
+OConnell        Shipping                   2600
+Patel           Shipping                   2500
+Perkins         Shipping                   2500
+Popp            Finance                    6900
+Raphaely        Purchasing                11000
+Rogers          Shipping                   2900
+Sciarra         Finance                    7700
+Sullivan        Shipping                   2500
+Tobias          Purchasing                 2800
+Urman           Finance                    7800
+Vargas          Shipping                   2500
+Walsh           Shipping                   3100
+Whalen          Administration             4400
+
+36 rows selected.
+
+SQL>
+*/
+
+
+
+3. Create a query to display the last name, hire date, and salary for all employees who have the same salary and commission as Kochhar.
+Note: Do not display Kochhar in the result set.
+
+select last_name,hire_date,salary from employees
+where (salary,nvl(commission_pct,0)) in
+(select salary,nvl(commission_pct,0) from employees where last_name='Kochhar') 
+and last_name <> 'Kochhar';
+
+/*
+LAST_NAME       HIRE_DATE     SALARY
+--------------- --------- ----------
+De Haan         13-JAN-01      17000
+
+SQL>
+*/
+
+
+
+
+4. Create a query to display the employees who earn a salary that is higher than the salary of all of the sales managers (JOB_ID = 'SA_MAN'). 
+Sort the results on salary from highest to lowest.
+
+select last_name,job_id,salary 
+from employees
+where salary >  
+(select max(salary) from employees where job_id='SA_MAN')
+order by 3 desc;
+
+/*
+LAST_NAME       JOB_ID         SALARY
+--------------- ---------- ----------
+King            AD_PRES         24000
+De Haan         AD_VP           17000
+Kochhar         AD_VP           17000
+
+SQL>
+*/
+
+
+
+5. Write a query to find all employees who earn more than the average salary in their departments. Display last name, salary, department ID, and the average salary for the department. Round the average salary by decimals
+Sort by average salary. Use aliases for the columns retrieved by the query as shown in the sample output.
+
+select e1.last_name,e1.salary,
+e2.department_id as "DEPTNO",round(avg(e2.salary)) as "DEPT_AVG"
+from employees e1 join employees e2
+on(e1.department_id = e2.department_id)
+having e1.salary > avg(e2.salary)
+group by e1.last_name,e1.salary,e2.department_id
+order by 4;
+
+
+
+
+
+/*
+ENAME                         SALARY     DEPTNO   DEPT_AVG
+------------------------- ---------- ---------- ----------
+Fripp                           8200         50       3476
+Everett                         3900         50       3476
+Weiss                           8000         50       3476
+Bell                            4000         50       3476
+Mourgos                         5800         50       3476
+Vollman                         6500         50       3476
+Sarchand                        4200         50       3476
+Bull                            4100         50       3476
+Kaufling                        7900         50       3476
+Dilly                           3600         50       3476
+Chung                           3800         50       3476
+Ladwig                          3600         50       3476
+Rajs                            3500         50       3476
+Raphaely                       11000         30       4150
+Ernst                           6000         60       5760
+Hunold                          9000         60       5760
+Faviet                          9000        100       8601
+Greenberg                      12008        100       8601
+Greene                          9500         80       8956
+Cambrault                      11000         80       8956
+Bernstein                       9500         80       8956
+Tucker                         10000         80       8956
+Abel                           11000         80       8956
+Fox                             9600         80       8956
+Vishney                        10500         80       8956
+Errazuriz                      12000         80       8956
+McEwen                          9000         80       8956
+Sully                           9500         80       8956
+Hall                            9000         80       8956
+Russell                        14000         80       8956
+Bloom                          10000         80       8956
+King                           10000         80       8956
+Ozer                           11500         80       8956
+Zlotkey                        10500         80       8956
+Partners                       13500         80       8956
+Hartstein                      13000         20       9500
+Higgins                        12008        110      10154
+King                           24000         90      19333
+
+38 rows selected.
+
+SQL>
+
+*/
+
+
+
+6. Find all employees who are not supervisors. 
+   	a.First do this using the NOT EXISTS operator.
+ 	b. Can this be done by using the NOT IN operator? How,or why not?
+
+a) soln:
+select last_name 
+from employees e
+where NOT EXISTS 
+(select 'x' from employees where manager_id = e.employee_id)
+order by 1;
+
+
+b) soln:
+select employee_id,last_name,manager_id
+from employees
+where employee_id not in (
+select DISTINCT manager_id from employees where manager_id is not null)
+order by 2;
+
+
+/*
+   LAST_NAME
+---------------
+Abel
+Ande
+Atkinson
+Austin
+Baer
+Baida
+Banda
+Bates
+Bell
+Bernstein
+Bissot
+Bloom
+Bull
+Cabrio
+Cambrault
+Chen
+Chung
+Colmenares
+Davies
+Dellinger
+Dilly
+Doran
+Ernst
+Everett
+Faviet
+Fay
+Feeney
+Fleaur
+Fox
+Gates
+Gee
+Geoni
+Gietz
+Grant
+Grant
+Greene
+Hall
+Himuro
+Hutton
+Johnson
+Jones
+Khoo
+King
+Kumar
+Ladwig
+Landry
+Lee
+Livingston
+Lorentz
+Mallin
+Markle
+Marlow
+Marvins
+Matos
+Mavris
+McCain
+McEwen
+Mikkilineni
+Nayer
+OConnell
+Olsen
+Olson
+Ozer
+Pataballa
+Patel
+Perkins
+Philtanker
+Popp
+Rajs
+Rogers
+Sarchand
+Sciarra
+Seo
+Sewall
+Smith
+Smith
+Stiles
+Sullivan
+Sully
+Taylor
+Taylor
+Tobias
+Tucker
+Tuvault
+Urman
+Vargas
+Vishney
+Walsh
+Whalen
+
+89 rows selected.
+
+SQL>
+*/
+
+
+
+7. Write a query to display the last names of the employees who have one or more coworkers in their departments with later hire dates but higher salaries.
+Note : Use EXISTS operator
+
+select last_name 
+from employees e 
+where EXISTS
+(select 'x' from employees
+where department_id=e.department_id 
+and hire_date > e.hire_date
+and salary > e.salary);
+
+
+66 records
+====================================================
+
+
+=========================================
+DDL
+=========================================
+User : HR
+
+
+1.
+Create the DEPT table based on the following table instance chart. 
+Place the syntax in a script called lab9_1.sql, then execute the statement in the script to create the table. Confirm that the table is created.
+
+ID		NUMBER(7)
+NAME	VARCHAR2(25)
+
+
+CREATE TABLE dept (
+ID number(7),
+Name varchar2(25));
+
+ @"C:\Users\Sathya.2.Rangaraj\Desktop\lab_04_04.sql"
+
+
+2. Populate the DEPT table with data from the DEPARTMENTS table. Include only columns that you need.
+
+INSERT INTO dept (id,name)
+select Department_id,department_name from departments 
+;
+
+INSERT INTO dept
+select Department_id,department_name from departments 
+;
+
+INSERT INTO dept (id,name) 
+values (10,'Administration');
+
+INSERT INTO dept 
+values (30,'Purchasing');
+
+
+
+3. Create the EMP table based on the following table instance chart. Place the syntax in a script called lab9_3.sql, and then execute the statement in the script to create the table. Confirm that the table is created.
+
+ID			NUMBER(7)
+LAST_NAME	VARCHAR2(25)
+FIRST_NAME	VARCHAR2(25)
+DEPT_ID		NUMBER(7)
+
+
+CREATE TABLE EMP (
+ID number(7),
+LAST_NAME varchar2(25),
+FIRST_NAME varchar2(25),
+DEPT_ID number(7));
+
+
+4. Modify the EMP table to allow for longer employee last names. Confirm your modification.
+
+ID			NUMBER(7)
+LAST_NAME	VARCHAR2(50)
+FIRST_NAME	VARCHAR2(25)
+DEPT_ID		NUMBER(7)
+
+ans:
+
+ALTER TABLE Emp 
+modify ( last_name varchar2(50));
+
+
+
+5. Confirm that both the DEPT and EMP tables are stored in the data dictionary. (Hint: USER_TABLES)
+
+select table_name from user_tables
+where table_name in ('DEPT','EMP');
+
+select * from tab;
+
+
+6. Create the EMPLOYEES2 table based on the structure of the EMPLOYEES table. Include only the EMPLOYEE_ID, FIRST_NAME, LAST_NAME, SALARY, and DEPARTMENT_ID columns. Name the columns in your new table ID, FIRST_NAME, LAST_NAME, SALARY , and DEPT_ID, respectively.
+
+
+CREATE TABLE employees2(
+id number(6),
+first_name varchar2(20),
+last_name varchar2(25),
+salary number(8,2),
+department_id number(4));
+
+
+=========================================
+Constraints
+=========================================
+User : HR
+
+1. Add a table-level PRIMARY KEY constraint to the EMP table on the ID column. The constraint should be named at creation. Name the constraint my_emp_id_pk
+
+CREATE TABLE EMP (
+ID number(7),
+LAST_NAME varchar2(25),
+FIRST_NAME varchar2(25),
+DEPT_ID number(7),
+constraint my_emp_id_pk primary key(id)
+);
+
+ex:
+alter table emp add
+constraint my_emp_id_pk primary key (id);  ==> number 
+
+alter table emp add
+constraint my_emp_last not null (last_name); ==> error (not null) not work in add constraint.
+ 
+alter table emp modify last_name
+constraint my_emp_name not null;  ==> not null
+
+
+2. Create a PRIMARY KEY constraint to the DEPT table using the ID column. The constraint should be named at creation. Name the constraint my_deptid_pk.
+
+CREATE TABLE dept (
+ID number(7) constraint my_deptid_pk primary key,
+Name varchar2(25));
+
+
+3. Add a column DEPT_ID to the EMP table. Add a foreign key reference on the EMP table that ensures that the employee is not assigned to a nonexistent department. Name the constraint my_emp_dept_id_fk.
+
+alter table emp 
+ADD constraint my_emp_dept_id_fk foreign key (dept_id)
+references dept(id);
+
+
+
+4. Confirm that the constraints were added by querying the USER_CONSTRAINTS view. Note the types and names of the constraints. Save your statement text in a file called lab10_4.sql.
+
+select table_name,constraint_name,constraint_type 
+from user_constraints 
+where table_name='EMP';
+
+o/p:
+
+TABLE_NAME                     CONSTRAINT_NAME           CONSTRAINT_TYPE
+------------------------------ ------------------------------ ------------------------------
+EMP                            MY_EMP_DEPT_ID_FK              R
+EMP                            MY_EMP_ID_PK                   P
+
+
+
+5. Display the object names and types from the USER_OBJECTS data dictionary view for the EMP and DEPT tables. Notice that the new tables and a new index were created.
+
+select object_name,object_type 
+from user_objects 
+where object_name in ('EMP','DEPT');
+
+select index_name from user_indexes 
+where table_name in ('EMP','DEPT');
+
+
+
+6. Modify the EMP table. Add a COMMISSION column of NUMBER data type, precision 2, scale 2. Add a constraint to the commission column that ensures that a commission value is greater than zero.
+
+alter table emp
+add commission number(2,2);
+
+alter table emp
+add constraint my_emp_comm check (commission>0);
+
+
+
+=========================================
+DML
+=========================================
+User : HR
+
+
+1. create and Run the below statement in the lab8_1.sql script to build the MY_EMPLOYEE table that will be used for the lab.
+
+CREATE TABLE my_employee
+(id NUMBER(4) CONSTRAINT my_employee_id_nn NOT NULL,
+       last_name VARCHAR2(25),
+       first_name VARCHAR2(25),
+       userid  VARCHAR2(8),
+       salary  NUMBER(9,2));
+
+
+
+2. Describe the structure of the MY_EMPLOYEE table to identify the column names. 
+
+desc my_employee;
+
+3. Add the first row "Patel" of data to the MY_EMPLOYEE table from the following sample data. Do not list the columns in the INSERT clause.
+
+ID	LAST_NAME	FIRST_NAME	USERID		SALARY
+ 
+1	Patel		Ralph		rpatel		895
+2	Dancs		Betty		bdancs		860
+3	Biri			Ben			bbiri			1100
+4	Newman		Chad		cnewman		750
+5	Ropeburn	Audrey		aropebur 		1550
+
+
+
+soln:
+
+INSERT INTO my_employee 
+values (1,'Patel','Ralph','rpatel',895);
+
+
+4. Populate the MY_EMPLOYEE table with the second row  "Dancs" of sample data from the preceding list. This time, list the columns explicitly in the INSERT clause.
+
+INSERT INTO my_employee (id,last_name,first_name,userid,salary)
+values (2,'Dancs','Betty','bdancs',860);
+
+
+5. Confirm your addition to the table.
+
+ select * from my_employee;
+
+
+6. Write an insert statement in a text file named loademp.sql to load rows into the MY_EMPLOYEE table. Concatenate the first letter of the first name and the first seven characters of the last name to produce the userid.
+Note : Use substitution variable to get input from the user.
+
+undefine id
+undefine last_name
+undefine first_name
+undefine salary
+insert into my_employee 
+values (&&id,'&&last_name' ,'&&first_name',
+lower(substr('&first_name',1,1))||lower(substr('&last_name',1,7)),&&salary);
+
+
+ex:
+update my_employee set first_name='Chad' 
+where id = 4;
+
+delete from my_employee 
+where id=4 and salary=1100;
+
+
+7. Populate the table with the next two rows "Biri" and "Newman" of sample data by running the insert statement in the script that you created.
+
+undefine id
+undefine last_name
+undefine first_name
+undefine salary
+insert into my_employee
+values (&&id,'&&last_name' ,'&&first_name',
+substr('&first_name',1,1)||substr('&last_name',1,7),&&salary);
+
+
+
+8. Confirm your additions to the table.
+
+9. Make the data additions permanent. (Use : COMMIT command)
+
+commit;
+
+10. Change the last name of employee 3 to Drexler.
+
+update my_employee set last_name='Drexler' 
+where id=3;
+
+
+11. Change the salary to 1000 for all employees with a salary less than 900.
+
+update my_employee set salary = 1000 
+where salary < 900;
+
+
+12. Verify your changes to the table.
+
+select * from my_employee;
+
+13. Delete Betty Dancs from the MY_EMPLOYEE table.
+
+delete from my_employee 
+where first_name='Betty' and last_name='Dancs' ;
+
+
+14. Confirm your changes to the table.
+
+select * from my_employee;
+
+15. Commit all pending changes. (Use : COMMIT command)
+commit;
+
+
+
+=========================================

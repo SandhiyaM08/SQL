@@ -1,0 +1,39 @@
+select * from employees;
+select last_name,salary from employees 
+where salary>$12,000;
+
+select last_name,department from employees 
+where department number =employee number 176;
+
+select last_name from employees 
+where salary NOT IN($5,000,$12,000);
+
+select last_name,job_id,hire_date from employees
+where last_name in('Matos','Taylor') ORDER BY hire_date asc;
+
+select last_name,department_id from employees 
+where department_id=20 or department_id=50;
+
+select last_name as employee,salary as monthly salary
+where monthly salary BETWEEN $5,000 AND $12,000 AND department_id=20 OR department_id=50
+from employees;
+
+select last_name,hire_date from employees 
+where hire_date='1994';
+
+select last_name from employees
+where job_id!='Manager';
+
+select last_name,salary,commission_pct 
+from employees ORDER BY salary desc, commission_pct desc;
+
+select*from employees;
+select * from employees where last_name LIKE '%ae';
+
+select * from employees where last_name LIKE '__a%';
+
+
+select last_name,job_id,salary where job_id ='sales representative' or stock='clerk' and salary is NOT IN($2,500,$3,500,$7,000) from employees;
+
+select last_name,salary,commission_pct from employees where commission_pct=0.2;
+
